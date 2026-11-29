@@ -19,18 +19,220 @@
 .ticket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px;margin:auto}.ticket-card{display:flex;flex-direction:column;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}.ticket-card.featured{border-color:var(--orange);background:linear-gradient(160deg,#392014,#1d1511 70%)}.ticket-card h3{font-family:'Playfair Display',serif;font-size:23px;margin:0 0 12px}.ticket-price{font-size:clamp(28px,4vw,36px);font-weight:700;color:var(--gold);margin:0 0 20px}.ticket-card .btn{width:100%;margin-top:auto}.flyer-image{display:block;width:min(100%,760px);height:auto;margin:0 auto;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 @media(max-width:760px){.ticket-grid{grid-template-columns:1fr;max-width:480px}.ticket-card{padding:22px}}
 </style>
+<style>
+.route-options{display:grid;gap:12px;margin-top:18px}.route-option{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.route-arrow{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,138,54,.15);color:var(--gold);font-size:18px;font-weight:700}.route-option strong{display:block;font-size:14px;margin-bottom:5px}.route-option p,.route-note{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.route-note{margin-top:13px}.route-link{margin-top:16px}
+</style>
+<style>
+.hero{min-height:650px;position:relative;display:flex;align-items:center;overflow:hidden;border-radius:28px;margin:0 auto 64px;background:#2b1710}.hero-banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}.hero:after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(110deg,rgba(15,10,8,.999) 0%,rgba(15,10,8,.999) 58%,rgba(15,10,8,.75) 78%,rgba(15,10,8,.5) 100%),linear-gradient(0deg,rgba(12,8,7,.65),transparent 40%)}.hero-content{position:relative;z-index:1;width:100%;max-width:790px;padding:clamp(28px,6vw,78px);background:none}.hero h1{font-size:clamp(48px,9vw,106px)}.sponsors{padding-bottom:64px}.sponsor-marquee{overflow:hidden;padding:4px 0 18px}.sponsor-marquee:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:12px}.sponsor-track{display:flex;width:max-content;animation:sponsor-scroll 38s linear infinite;will-change:transform}.sponsor-marquee:hover .sponsor-track,.sponsor-marquee:focus-within .sponsor-track{animation-play-state:paused}.sponsor-group{display:flex;align-items:center;gap:18px;padding-right:18px}.sponsor-logo{flex:0 0 150px;width:150px;height:128px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;border-radius:14px;background:#fff}.sponsor-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}@keyframes sponsor-scroll{to{transform:translateX(-50%)}}@media(max-width:760px){.hero{min-height:min(590px,82vh);margin-bottom:48px;border-radius:20px;background-position:center}.hero-content{width:100%;max-width:none;padding:42px 26px}.hero h1{font-size:clamp(44px,14vw,72px)}}@media(max-width:520px){.hero{min-height:560px}.hero-content{padding:38px 22px}.hero h1{font-size:clamp(44px,14vw,72px)}.sponsor-group{gap:12px;padding-right:12px}.sponsor-logo{flex-basis:128px;width:128px;height:108px}}@media(max-width:420px){.hero{min-height:520px}.hero-content{padding:32px 18px}.hero h1{font-size:42px}}@media(prefers-reduced-motion:reduce){.sponsor-marquee{overflow-x:auto;scrollbar-width:thin}.sponsor-track{animation:none;will-change:auto}}
+</style>
+<style>
+/* Stable responsive layout */
+html,body{max-width:100%;overflow-x:hidden}
+.container{width:min(1120px,calc(100% - 40px))}
+.nav{width:min(1120px,calc(100% - 40px))}
+.hero{isolation:isolate;width:100%;height:auto;min-height:650px;align-items:center}
+.hero-banner{object-position:center 42%}
+.hero-content{display:flex;flex-direction:column;align-items:flex-start}
+.chips{width:100%;align-items:center}
+.actions{align-items:center}
+.ticket-card{min-height:190px}
+.ticket-card h3,.ticket-price{width:100%}
+.details-grid{align-items:stretch}
+.info-card{min-width:0}
+.map{display:block}
+.rsvp{overflow:hidden}
+.footer{width:min(1120px,calc(100% - 40px))}
+.section[id]{scroll-margin-top:24px}
+.ticket-alert{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px auto 0;padding:14px 18px;max-width:880px;border:1px solid rgba(255,138,54,.55);border-radius:14px;background:linear-gradient(135deg,rgba(255,138,54,.16),rgba(255,202,121,.08));color:var(--cream);text-align:center}.ticket-alert[hidden]{display:none}.ticket-alert strong{color:var(--gold)}.ticket-alert span{color:var(--cream)}
+.event-start-banner{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 18px;padding:14px 18px;width:min(1120px,calc(100% - 40px));border:1px solid rgba(255,202,121,.7);border-radius:14px;background:linear-gradient(135deg,#7a351c,#3b2117);color:var(--cream);text-align:center}.event-start-banner[hidden]{display:none}.event-start-banner strong{color:var(--gold)}.event-start-banner span{color:var(--cream)}
+
+@media (min-width:761px){
+  .hero{height:650px;min-height:650px}
+  .hero-content{max-width:720px;padding:58px 64px}
+  .hero h1{max-width:680px;font-size:clamp(72px,7.2vw,92px)}
+}
+
+@media (max-width:980px){
+  .details-grid{grid-template-columns:minmax(0,1fr)}
+  .ticket-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ticket-card{min-height:180px}
+  .map{height:360px;min-height:360px}
+}
+
+@media (max-width:760px){
+  .container,.nav,.footer{width:calc(100% - 32px)}
+  .nav{min-height:68px}
+  .hero{min-height:590px;height:auto;margin-bottom:44px}
+  .hero-banner{object-position:58% center}
+  .hero:after{background:linear-gradient(110deg,rgba(15,10,8,.96) 0%,rgba(15,10,8,.88) 72%,rgba(15,10,8,.55) 100%),linear-gradient(0deg,rgba(12,8,7,.55),transparent 45%)}
+  .hero-content{justify-content:center;padding:36px 24px}
+  .hero h1{width:100%;max-width:none}
+  .hero p{width:100%;max-width:520px}
+  .chips{width:100%}
+  .actions{width:100%}
+  .ticket-grid{grid-template-columns:1fr;max-width:520px}
+  .ticket-card{min-height:0}
+  .countdown{width:100%}
+  .details-grid{gap:16px}
+  .map{height:320px;min-height:320px}
+  .rsvp .actions{justify-content:center}
+  .flyer-image{width:100%}
+}
+
+@media (max-width:520px){
+  .container,.nav,.footer{width:calc(100% - 28px)}
+  .nav{gap:8px}
+  .hero{min-height:540px;max-height:none}
+  .hero-banner{object-position:62% center}
+  .hero-content{padding:30px 20px}
+  .eyebrow{max-width:100%;overflow-wrap:anywhere}
+  .hero h1{line-height:.92}
+  .hero p{margin:0}
+  .chips{display:grid;grid-template-columns:1fr;gap:7px;margin:18px 0}
+  .chip{width:max-content;max-width:100%}
+  .actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:20px}
+  .actions .btn{width:100%;min-height:46px}
+  .ticket-card{align-items:stretch}
+  .ticket-card .btn{margin-top:8px}
+  .countdown{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .time-box{min-width:0}
+  .time-box:last-child{grid-column:1/-1}
+  .info-card{border-radius:18px}
+  .route-option{grid-template-columns:32px 1fr}
+  .route-link .btn{width:100%}
+  .rsvp .actions{max-width:360px;margin:0 auto}
+}
+
+@media (max-width:360px){
+  .container,.nav,.footer{width:calc(100% - 20px)}
+  .hero{min-height:520px}
+  .hero-content{padding:26px 16px}
+  .hero h1{font-size:38px}
+  .hero p{font-size:13px}
+  .chips{margin:14px 0}
+  .chip{font-size:9px;padding:7px 9px}
+  .time-box strong{font-size:26px}
+}
+
+/* Final responsive pass: keep every card, route, and label in its own layout space. */
+img, iframe, video{max-width:100%}
+.section-head{overflow-wrap:anywhere}
+.section-head p{line-height:1.6}
+.details-grid,.info-card,.ticket-grid,.ticket-card,.countdown,.time-box{
+  min-width:0
+}
+.detail strong,.route-option strong,.route-option p,.route-note{
+  overflow-wrap:anywhere
+}
+.route-options{
+  clear:both
+  width:100%
+  align-items:stretch
+}
+.route-option{
+  min-width:0
+  width:100%
+  height:auto
+  overflow:hidden
+}
+.route-option > div{
+  min-width:0
+}
+.route-link{
+  width:100%
+  clear:both
+}
+.route-link .btn{
+  max-width:100%;
+  text-align:center;
+  white-space:normal
+}
+.map{
+  position:relative;
+  z-index:0
+}
+.sponsor-marquee{
+  max-width:100%
+}
+
+@media (min-width:981px){
+  .details-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+  .map{height:360px;min-height:360px}
+  .route-options{grid-template-columns:1fr}
+}
+
+@media (max-width:760px){
+  .section{padding-bottom:44px}
+  .section-head{margin-bottom:24px}
+  .ticket-grid{width:100%}
+  .ticket-card{width:100%}
+  .ticket-card h3,.ticket-price{text-align:center}
+  .countdown{margin-inline:auto}
+  .info-card h3{line-height:1.2}
+  .map{aspect-ratio:16/10;height:auto;min-height:280px}
+  .route-options{margin-top:14px}
+  .route-option{padding:13px}
+  .rsvp{width:100%}
+  .phone{overflow-wrap:anywhere}
+  .footer{max-width:100%;overflow-wrap:anywhere}
+}
+
+@media (max-width:520px){
+  .nav{width:calc(100% - 28px)}
+  .brand{white-space:normal}
+  .hero{height:auto;min-height:540px}
+  .hero-content{min-height:540px}
+  .hero h1{font-size:clamp(38px,12.5vw,64px)}
+  .hero p{line-height:1.5}
+  .chips{align-items:stretch}
+  .chip{width:100%;text-align:center}
+  .countdown{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .time-box{padding:14px 6px}
+  .time-box strong{line-height:1}
+  .time-box span{line-height:1.25}
+  .details-grid{width:100%}
+  .info-card{width:100%;padding:18px}
+  .detail{padding:13px 0}
+  .detail strong{display:block;line-height:1.45}
+  .map{width:100%;height:280px;min-height:280px;aspect-ratio:auto}
+  .route-option{grid-template-columns:30px minmax(0,1fr);gap:10px}
+  .route-arrow{width:30px;height:30px}
+  .route-option strong{font-size:13px;line-height:1.35}
+  .route-option p,.route-note{font-size:12px}
+  .route-link .btn{display:flex;width:100%;min-height:46px}
+  .sponsor-logo{flex-basis:112px;width:112px;height:96px}
+  .rsvp .actions{width:100%}
+}
+
+@media (max-width:360px){
+  .hero,.hero-content{min-height:520px}
+  .hero h1{font-size:38px}
+  .countdown{gap:6px}
+  .time-box{padding-inline:4px}
+  .time-box strong{font-size:24px}
+  .time-box span{font-size:7px}
+  .info-card{padding:16px}
+  .map{height:260px;min-height:260px}
+  .route-option{grid-template-columns:28px minmax(0,1fr);padding:12px 10px}
+  .route-arrow{width:28px;height:28px;font-size:16px}
+  .sponsor-logo{flex-basis:100px;width:100px;height:88px}
+}
+</style>
 </head>
 <body>
 <header class="container nav"><div class="brand">THE SUNDOWN SOCIAL</div><a class="nav-link" href="#tickets">RSVP / TICKETS</a></header>
+<div class="event-start-banner" id="event-start-banner" role="alert" hidden><strong>The Sundown Social has started!</strong><span>Ticket holders, please come early.</span></div>
 <main class="container">
-<section class="hero" aria-label="Event introduction">
+<section class="hero" aria-label="The Sundown Social event">
+<img class="hero-banner" src="sundown-web-banner.jpg" alt="" aria-hidden="true" fetchpriority="high">
 <div class="hero-content"><div class="eyebrow">One Day. One Vibe. One Unforgettable Social.</div><h1>The <span>Sundown</span><br>Social</h1><p>Get ready for an unforgettable night of good energy, great company and a social experience worth showing up for.</p><div class="chips"><div class="chip">📅 03 JANUARY 2027</div><div class="chip">🕙 GATES OPEN 10 PM</div><div class="chip">🎟 EARLY BIRD · UGX 55K</div></div><div class="actions"><a class="btn btn-primary" href="#rsvp">Secure Your Spot</a><a class="btn btn-outline" href="#location">View Location</a></div></div>
 </section>
 <section class="section" id="tickets"><div class="section-head"><div class="eyebrow">Choose your package</div><h2>Tickets</h2><p>Pick your ticket package and contact us to RSVP.</p></div><div class="ticket-grid"><article class="ticket-card featured"><h3>Early Bird</h3><p class="ticket-price">UGX 55,000</p><a class="btn btn-primary" href="https://wa.me/256745547651?text=Hello%2C%20I%20would%20like%20to%20book%20an%20Early%20Bird%20ticket%20for%20The%20Sundown%20Social." target="_blank" rel="noopener">Choose Early Bird</a></article><article class="ticket-card"><h3>General</h3><p class="ticket-price">UGX 70,000</p><a class="btn btn-primary" href="https://wa.me/256745547651?text=Hello%2C%20I%20would%20like%20to%20book%20a%20General%20ticket%20for%20The%20Sundown%20Social." target="_blank" rel="noopener">Choose General</a></article><article class="ticket-card"><h3>Squad of 4</h3><p class="ticket-price">UGX 200,000</p><a class="btn btn-primary" href="https://wa.me/256745547651?text=Hello%2C%20I%20would%20like%20to%20book%20the%20Squad%20of%204%20package%20for%20The%20Sundown%20Social." target="_blank" rel="noopener">Choose Squad of 4</a></article></div></section>
 <section class="section" id="flyer"><div class="section-head"><div class="eyebrow">Share the excitement</div><h2>Event Flyer</h2><p>See the full details for The Sundown Social.</p></div><a href="SUNDOWN%20SOCIAL%202.jpg" target="_blank" rel="noopener"><img class="flyer-image" src="SUNDOWN%20SOCIAL%202.jpg" alt="The Sundown Social flyer: 3 January 2027 at Lake View Resort Hotel, with Early Bird at UGX 55,000, General at UGX 70,000, and Squad of 4 at UGX 200,000." loading="lazy"></a></section>
-<section class="section" id="countdown"><div class="section-head"><div class="eyebrow">The anticipation starts now</div><h2>Countdown to Sundown</h2><p>We open the gates on 3 January 2027 at 10:00 PM (Uganda time).</p></div><div class="countdown" aria-live="polite"><div class="time-box"><strong id="months">00</strong><span>Months</span></div><div class="time-box"><strong id="days">00</strong><span>Days</span></div><div class="time-box"><strong id="hours">00</strong><span>Hours</span></div><div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div><div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div></div></section>
-<section class="section" id="location"><div class="section-head"><div class="eyebrow">Make your plans</div><h2>Event Details</h2></div><div class="details-grid"><div class="info-card"><h3>Everything you need</h3><div class="detail"><label>Event Date</label><strong>Sunday, 3rd January 2027</strong></div><div class="detail"><label>Gates Open</label><strong>10:00 PM</strong></div><div class="detail"><label>Ticket Packages</label><strong>Early Bird UGX 55,000 · General UGX 70,000 · Squad of 4 UGX 200,000</strong></div><div class="detail"><label>Venue</label><strong>Lake View Hotel, Mbarara, Uganda</strong></div></div><div class="info-card"><h3>Find the venue</h3><iframe class="map" title="Map to Lake View Hotel Mbarara" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Lake+View+Hotel+Mbarara+Uganda&output=embed"></iframe><div style="margin-top:15px"><a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lake+View+Hotel+Mbarara+Uganda">Open in Google Maps ↗</a></div></div></div></section>
+<section class="section" id="countdown"><div class="section-head"><div class="eyebrow">The anticipation starts now</div><h2>Countdown to Sundown</h2><p>We open the gates on 3 January 2027 at 10:00 PM (Uganda time).</p></div><div class="countdown" aria-live="polite"><div class="time-box"><strong id="months">00</strong><span>Months</span></div><div class="time-box"><strong id="days">00</strong><span>Days</span></div><div class="time-box"><strong id="hours">00</strong><span>Hours</span></div><div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div><div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div></div><div class="ticket-alert" id="ticket-alert" role="alert" hidden><strong>Tickets are getting done!</strong><span>Book as soon as possible to secure your spot.</span></div></section>
+<section class="section" id="location"><div class="section-head"><div class="eyebrow">Make your plans</div><h2>Event Details</h2></div><div class="details-grid"><div class="info-card"><h3>Everything you need</h3><div class="detail"><label>Event Date</label><strong>Sunday, 3rd January 2027</strong></div><div class="detail"><label>Gates Open</label><strong>10:00 PM</strong></div><div class="detail"><label>Ticket Packages</label><strong>Early Bird UGX 55,000 · General UGX 70,000 · Squad of 4 UGX 200,000</strong></div><div class="detail"><label>Venue</label><strong>Lake View Hotel, Mbarara, Uganda</strong></div></div><div class="info-card"><h3>Directions from Mbarara Town</h3><iframe class="map" title="Google Maps driving directions from Mbarara Town to Lake View Resort Hotel, with route arrows" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?saddr=Mbarara+Town%2C+Mbarara%2C+Uganda&daddr=Lake+View+Resort+Hotel%2C+Mbarara%2C+Uganda&output=embed"></iframe><div class="route-options" aria-label="Recommended routes"><div class="route-option"><span class="route-arrow" aria-hidden="true">↗</span><div><strong>Fastest shortcut: via Ntare Road</strong><p>About 3.8 km · around 10 min, depending on traffic.</p></div></div><div class="route-option"><span class="route-arrow" aria-hidden="true">↗</span><div><strong>Alternative if traffic builds</strong><p>Via Kabale–Mbarara Road, then Mbarara–Bushenyi Road / Mbarara–Kasese Road · about 4.3–4.5 km · around 12–13 min.</p></div></div></div><p class="route-note">Times and the best route can change with traffic. Follow the live arrows and compare route options before you leave.</p><div class="route-link"><a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Mbarara%20Town%2C%20Mbarara%2C%20Uganda&destination=Lake%20View%20Resort%20Hotel%2C%20Mbarara%2C%20Uganda&travelmode=driving">Open live directions in Google Maps ↗</a></div></div></div></section>
 <section class="section" id="rsvp"><div class="rsvp"><div class="eyebrow">Don't miss out</div><h2>Save Your Spot</h2><p>For RSVP and ticket inquiries, get in touch with us.</p><div class="phone">+256 745 547 651</div><div class="actions" style="justify-content:center"><a class="btn btn-primary" href="https://wa.me/256745547651?text=Hello%2C%20I%20would%20like%20to%20RSVP%20for%20The%20Sundown%20Social." target="_blank" rel="noopener">RSVP on WhatsApp</a><a class="btn btn-outline" href="tel:+256745547651">Call to RSVP</a></div></div></section>
+<section class="section sponsors" aria-labelledby="sponsors-title"><div class="section-head"><div class="eyebrow">Thank you for making it happen</div><h2 id="sponsors-title">Proudly Sponsored By</h2></div><div class="sponsor-marquee" role="region" aria-label="Sponsor logos scrolling horizontally" tabindex="0"><div class="sponsor-track"><div class="sponsor-group"><div class="sponsor-logo"><img src="sponsors/coach-fred.jpg" alt="Swim Like a Pro Coach Fred" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/hawkfilmz.jpg" alt="Hawkfilmz" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/zima-event.png" alt="Zima Event" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/jordan-adventures.jpg" alt="Jordan Adventures" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/next-events-mbarara.jpg" alt="Next Events Mbarara" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/xclusive-workouts.jpg" alt="Xclusive Workouts" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/no-pain-fitness-hub.jpg" alt="No Pain No Gain Fitness Hub" loading="lazy"></div></div><div class="sponsor-group" aria-hidden="true"><div class="sponsor-logo"><img src="sponsors/coach-fred.jpg" alt="" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/hawkfilmz.jpg" alt="" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/zima-event.png" alt="" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/jordan-adventures.jpg" alt="" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/next-events-mbarara.jpg" alt="" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/xclusive-workouts.jpg" alt="" loading="lazy"></div><div class="sponsor-logo"><img src="sponsors/no-pain-fitness-hub.jpg" alt="" loading="lazy"></div></div></div></div></section>
 </main>
 <footer class="container footer">Designed and Developed by <strong>SK Concepts</strong> © 2026<br>For Business Contact Us On <a href="tel:+256768683843">+256 768 683 843</a></footer>
 <script>
@@ -38,7 +240,11 @@
 const eventTime = new Date('2027-01-03T22:00:00+03:00');
 function updateCountdown(){
  const now = new Date(); let diff = eventTime.getTime()-now.getTime();
- if(diff<=0){['months','days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');return;}
+ const ticketAlert = document.getElementById('ticket-alert');
+ const eventStartBanner = document.getElementById('event-start-banner');
+ if(diff<=0){['months','days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');if(ticketAlert)ticketAlert.hidden=true;if(eventStartBanner)eventStartBanner.hidden=false;return;}
+ if(eventStartBanner)eventStartBanner.hidden=true;
+ if(ticketAlert)ticketAlert.hidden=diff>7*86400000;
  // Calendar-aware month/day countdown in local display, with the event time as the endpoint.
  let cursor=new Date(now); let months=0;
  while(months<120){let next=new Date(cursor);next.setMonth(next.getMonth()+1);if(next.getTime()>eventTime.getTime())break;cursor=next;months++;}
